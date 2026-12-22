@@ -1,0 +1,32 @@
+---
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Puppet ${{ matrix.puppet }} (Ruby ${{ matrix.ruby }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - puppet: '7'
+            ruby: '2.7'
+    env:
+      PUPPET_GEM_VERSION: ~> ${{ matrix.puppet }}.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+      # The legacy_facts check is disabled in .puppet-lint.rc until "osfamily" is replaced (PR 26)
+      - run: bundle exec rake validate lint
+      - run: bundle exec rake spec
