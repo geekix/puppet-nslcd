@@ -3,8 +3,9 @@
 require 'spec_helper'
 
 describe 'nslcd' do
+  # Structured facts only: Puppet 8 does not send the legacy ones by default.
   def self.os_facts(family, name, release)
-    { osfamily: family, os: { 'family' => family, 'name' => name, 'release' => { 'major' => release, 'full' => release } } }
+    { os: { 'family' => family, 'name' => name, 'release' => { 'major' => release, 'full' => release } } }
   end
 
   let(:conf) { '/etc/nslcd.conf' }

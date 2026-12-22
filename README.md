@@ -141,7 +141,7 @@ The module has been tested with :
 
 * Ubuntu 14.04 / 16.04 / 18.04 / 20.04
 * Debian 8 / 9 / 10 / 11 / 12
-* Puppet 5 / 6 / 7
+* Puppet 5 / 6 / 7 / 8
 
 ## Development
 

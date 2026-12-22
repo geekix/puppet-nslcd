@@ -13,11 +13,13 @@ These two fixes can change the content of an existing `/etc/nslcd.conf` :
 
 ### Addition
 
+- Add support for Puppet 8
 - `ldap_bindpw` accepts the Sensitive type
 - Add unit tests, run by GitHub Actions
 
 ### Fixed
 
+- Replace the legacy "osfamily" fact with the structured fact. Thanks @virus2500 for the PR (https://github.com/geekix/puppet-nslcd/pull/26)
 - Remove the example values from the module Hiera data
 - Keep the order of the LDAP servers
 - Fix the RedHat name and the Puppet versions in the metadata
