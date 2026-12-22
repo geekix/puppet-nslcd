@@ -52,6 +52,17 @@ uri ldap://ldap01.company.com:389 ldap://ldap02.company.com:389
 base dc=company,dc=com
 ```
 
+* Keep the bind password out of the logs and reports, with Hiera
+
+```
+lookup_options:
+  nslcd::ldap_bindpw:
+    convert_to: 'Sensitive'
+
+nslcd::ldap_binddn: 'cn=bind_user,dc=company,dc=com'
+nslcd::ldap_bindpw: 'secret'
+```
+
 ## What the module affects
 
 * `nslcd` package and service
@@ -75,10 +86,10 @@ config_user | String | root | Sets the owner of the config file.
 config_group | String | Depends on the Linux distrib | Sets the group of the config file.
 config_mode | Stdlib::Filemode | Depends on the Linux distrib | Permission of the config file.
 config_show_diff | Boolean | false | If set to true, the diff of the configuration file will be shown in the logs and reports. For security reason, it is disabled by default.
-ldap_uris | Array[String] | ldap:/// | Array of LDAP servers.
+ldap_uris | Array[String] | ldap:/// | Array of LDAP servers. They are written to the config file in the given order.
 ldap_version | Enum['2','3'] | 3 | Sets the LDAP version to use.
 ldap_binddn | String | undef | Sets the DN (distinguished name) to bind to the LDAP servers.
-ldap_bindpw | String | undef | Sets the password to bind to the LDAP servers. Only used if the parameter ldap_binddn is set.
+ldap_bindpw | Variant[String,Sensitive[String]] | undef | Sets the password to bind to the LDAP servers. Only used if the parameter ldap_binddn is set. Use the Sensitive type to keep it out of the logs and reports.
 ldap_search_base | String | undef | Sets the base DN (distinguished name) to use as the search base.
 ldap_group_base | String | undef | Sets the base DN (distinguished name) to use as the group search base.
 ldap_search_scope | Enum['sub','subtree','one','onelevel','base'] | subtree | Sets the search scope depth.
@@ -89,7 +100,7 @@ ldap_ssl | Enum['on','off','start_tls'] | off | Whether to use SSL/TLS for the c
 ldap_tls_reqcert | Enum['never','allow','try','demand','hard'] | allow | Sets what checks to perform on a server-supplied certificate.
 ldap_tls_cacertfile | String | undef | Sets the path of the PEM-format file containing certificates for the CA's that will be trusted.
 bind_timelimit | Integer | undef | Sets the time limit (in seconds) to setup a connexion with the LDAP server.
-timelimit | Integer | undef | Sets the time limit (in seconds) to wait for a response from the LDAP server.
+timelimit | Integer | 10 | Sets the time limit (in seconds) to wait for a response from the LDAP server.
 idle_timelimit | Integer | undef | Sets the period if inactivity (in seconds) after which the connection to the LDAP server will be closed.
 reconnect_sleeptime | Integer | 1 | Sets the number of seconds to sleep when connecting to all LDAP servers fails.
 reconnect_retrytime | Integer | 10 | Sets the time after which the LDAP server is considered to be permanently unavailable. Once this time is reached retries will be done only once per this time period.
@@ -105,8 +116,9 @@ It allows you to set any parameter not listed above.
 class
 {
   'nslcd':
-    config_options:
-      threads: '10'
+    config_options => {
+      'threads' => '10',
+    },
 }
 ```
 
@@ -129,7 +141,7 @@ The module has been tested with :
 
 * Ubuntu 14.04 / 16.04 / 18.04 / 20.04
 * Debian 8 / 9 / 10 / 11 / 12
-* Puppet 4 / 5 / 6 / 7
+* Puppet 5 / 6 / 7
 
 ## Development
 
