@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.5.0 (unreleased)
+
+### Upgrade notes
+
+These two fixes can change the content of an existing `/etc/nslcd.conf` :
+
+- `ldap_uris` is now written in the given order. It used to be sorted alphabetically.
+- `ldap_uris` and `ldap_search_base` no longer default to example values (`ldap01.company.com`, `dc=company,dc=com`). When they are not set, `uri` is `ldap:///` and `base` is omitted, as documented.
+
+### Addition
+
+- Add support for Puppet 8
+- `ldap_bindpw` accepts the Sensitive type
+- Add unit tests, run by GitHub Actions
+
+### Fixed
+
+- Replace the legacy "osfamily" fact with the structured fact. Thanks @virus2500 for the PR (https://github.com/geekix/puppet-nslcd/pull/26)
+- Remove the example values from the module Hiera data
+- Keep the order of the LDAP servers
+- Fix the RedHat name and the Puppet versions in the metadata
+- Fix the `config_options` example and the `timelimit` default value in the Readme
+
 ## 0.4.4 (2023-11-23)
 
 ### Addition

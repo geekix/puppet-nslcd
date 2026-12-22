@@ -33,6 +33,7 @@
 /.gitattributes
 /.gitignore
 /.gitlab-ci.yml
+/.github/
 /.pdkignore
 /.puppet-lint.rc
 /Rakefile
