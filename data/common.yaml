@@ -1,6 +1,3 @@
----
-
-nslcd::ldap_uris:
-  - 'ldap://ldap01.company.com:389'
-  - 'ldap://ldap01.company.com:389'
-nslcd::ldap_search_base: 'dc=company,dc=com'
+# Default values are set in manifests/init.pp and manifests/params.pp.
+# Do not add example values here: they would override those defaults.
+--- {}

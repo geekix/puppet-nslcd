@@ -7,7 +7,7 @@ uid <%= @uid %>
 gid <%= @gid %>
 
 # The location at which the LDAP server(s) should be reachable.
-uri <%= @ldap_uris.sort.join(' ') %>
+uri <%= @ldap_uris.join(' ') %>
 
 # The LDAP protocol version to use.
 ldap_version <%= @ldap_version %>
@@ -22,10 +22,10 @@ base <%= @ldap_search_base %>
 base group <%= @ldap_group_base %>
 <% end -%>
 
-<% if @ldap_binddn and @ldap_bindpw -%>
+<% if @ldap_binddn and @bindpw -%>
 # The DN to bind with the LDAP server.
 binddn <%= @ldap_binddn %>
-bindpw <%= @ldap_bindpw %>
+bindpw <%= @bindpw %>
 <% end -%>
 
 # SSL options

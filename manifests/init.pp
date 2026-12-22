@@ -42,9 +42,9 @@
 #
 # @param config_mode
 #   Permission of the config file. Depends on the Linux distrib.
-#   
+#
 # @param ldap_uris
-#   Array of LDAP servers.
+#   Array of LDAP servers. They are written to the config file in the given order.
 #
 # @param ldap_version
 #   Sets the LDAP version to use.
@@ -54,6 +54,7 @@
 #
 # @param ldap_bindpw
 #   Sets the password to bind to the LDAP servers. Only used if the parameter ldap_binddn is set.
+#   Use the Sensitive type to keep it out of the logs and reports.
 #
 # @param ldap_search_base
 #   Sets the base DN (distinguished name) to use as the search base.
@@ -117,7 +118,7 @@ class nslcd
   Array[String[1]]                               $ldap_uris           = ['ldap:///'],
   Enum['2','3']                                  $ldap_version        = '3',
   Optional[String[1]]                            $ldap_binddn         = undef,
-  Optional[String[1]]                            $ldap_bindpw         = undef,
+  Optional[Variant[String[1],Sensitive[String[1]]]] $ldap_bindpw      = undef,
   Optional[String[1]]                            $ldap_search_base    = undef,
   Optional[String[1]]                            $ldap_group_base     = undef,
   Enum['sub','subtree','one','onelevel','base']  $ldap_search_scope   = 'subtree',
@@ -138,7 +139,7 @@ inherits nslcd::params
   contain nslcd::install
   contain nslcd::config
   contain nslcd::service
-  
+
   Class['nslcd::install']
   -> Class['nslcd::config']
   ~> Class['nslcd::service']
