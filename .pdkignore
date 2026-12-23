@@ -29,6 +29,7 @@
 /appveyor.yml
 /.editorconfig
 /.fixtures.yml
+/.fixtures-stdlib10.yml
 /Gemfile
 /.gitattributes
 /.gitignore

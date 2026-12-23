@@ -1,0 +1,8 @@
+# Same as .fixtures.yml with stdlib 10, for Puppet 8 and later (see FIXTURES_YML in the CI)
+# See https://github.com/puppetlabs/puppetlabs_spec_helper#using-fixtures for details
+---
+fixtures:
+  forge_modules:
+    stdlib:
+      repo: "puppetlabs/stdlib"
+      ref: "10.2.0"

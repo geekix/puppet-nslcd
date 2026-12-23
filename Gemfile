@@ -13,10 +13,18 @@ def location_for(place_or_version, fake_version = nil)
   end
 end
 
+# Puppet 9 is not published on rubygems.org: set PUPPET_GEM_NAME to 'openvox' to test it
+puppet_gem = ENV['PUPPET_GEM_NAME'] || 'puppet'
+
 group :development do
-  gem 'metadata-json-lint', '>= 3.0', '< 5.0',     require: false
-  gem 'puppetlabs_spec_helper', '>= 6.0', '< 9.0', require: false
-  gem 'rspec-puppet-facts', '>= 2.0', '< 6.0',     require: false
+  if puppet_gem == 'openvox'
+    # The puppetlabs tools depend on the puppet gem, which conflicts with openvox
+    gem 'voxpupuli-test', '~> 15.0',                 require: false
+  else
+    gem 'metadata-json-lint', '>= 3.0', '< 5.0',     require: false
+    gem 'puppetlabs_spec_helper', '>= 6.0', '< 9.0', require: false
+    gem 'rspec-puppet-facts', '>= 2.0', '< 6.0',     require: false
+  end
 end
 
 puppet_version = ENV['PUPPET_GEM_VERSION']
@@ -25,7 +33,7 @@ hiera_version = ENV['HIERA_GEM_VERSION']
 
 gems = {}
 
-gems['puppet'] = location_for(puppet_version)
+gems[puppet_gem] = location_for(puppet_version)
 
 # If facter or hiera versions have been specified via the environment
 # variables

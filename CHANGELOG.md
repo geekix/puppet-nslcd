@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.6.0 (unreleased)
+
+### Addition
+
+- Add support for Puppet 9 (tested with OpenVox 9)
+- Add support for stdlib 10, which is required by Puppet 9
+
 ## 0.5.0 (2026-12-22)
 
 ### Upgrade notes

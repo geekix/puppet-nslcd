@@ -11,23 +11,36 @@ permissions:
 
 jobs:
   test:
-    name: Puppet ${{ matrix.puppet }} (Ruby ${{ matrix.ruby }})
+    name: ${{ matrix.gem }} ${{ matrix.version }} (Ruby ${{ matrix.ruby }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         include:
-          - puppet: '7'
+          - gem: puppet
+            version: '7'
             ruby: '2.7'
-          - puppet: '8'
+            fixtures: .fixtures.yml
+          - gem: puppet
+            version: '8'
             ruby: '3.2'
+            fixtures: .fixtures-stdlib10.yml
+          - gem: openvox
+            version: '9'
+            ruby: '4.0'
+            fixtures: .fixtures-stdlib10.yml
     env:
-      PUPPET_GEM_VERSION: ~> ${{ matrix.puppet }}.0
+      PUPPET_GEM_NAME: ${{ matrix.gem }}
+      PUPPET_GEM_VERSION: ~> ${{ matrix.version }}.0
+      FIXTURES_YML: ${{ matrix.fixtures }}
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
-      - run: bundle exec rake validate lint
+      - run: bundle exec rake validate
+      # voxpupuli-test (OpenVox) adds its own style rules
+      - run: bundle exec rake lint
+        if: matrix.gem == 'puppet'
       - run: bundle exec rake spec
