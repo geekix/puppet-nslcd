@@ -12,8 +12,11 @@ describe 'nslcd' do
 
   {
     'Debian 12'    => [os_facts('Debian', 'Debian', '12'), 'nslcd', 'nslcd', 'nslcd', '0640'],
+    'Debian 13'    => [os_facts('Debian', 'Debian', '13'), 'nslcd', 'nslcd', 'nslcd', '0640'],
     'Ubuntu 22.04' => [os_facts('Debian', 'Ubuntu', '22.04'), 'nslcd', 'nslcd', 'nslcd', '0640'],
+    'Ubuntu 26.04' => [os_facts('Debian', 'Ubuntu', '26.04'), 'nslcd', 'nslcd', 'nslcd', '0640'],
     'RedHat 8'     => [os_facts('RedHat', 'RedHat', '8'), 'nss-pam-ldapd', 'ldap', 'root', '0600'],
+    'RedHat 10'    => [os_facts('RedHat', 'RedHat', '10'), 'nss-pam-ldapd', 'ldap', 'root', '0600'],
   }.each do |os, (facts, package, gid, group, mode)|
     context "on #{os} with default parameters" do
       let(:facts) { facts }

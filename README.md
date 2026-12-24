@@ -139,8 +139,9 @@ threads 10
 
 The module has been tested with :
 
-* Ubuntu 14.04 / 16.04 / 18.04 / 20.04
-* Debian 8 / 9 / 10 / 11 / 12
+* Ubuntu 14.04 / 16.04 / 18.04 / 20.04 / 24.04 / 26.04
+* Debian 8 / 9 / 10 / 11 / 12 / 13
+* RHEL 9 / 10. The `nss-pam-ldapd` package is not provided by Red Hat anymore: enable the [EPEL](https://docs.fedoraproject.org/en-US/epel/) repository first.
 * Puppet 5 / 6 / 7 / 8
 * OpenVox 9 (compatible with Puppet 9). Puppet 9 requires stdlib 10.1 or later.
 

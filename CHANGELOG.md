@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Addition
 
+- Add support for Debian 13, Ubuntu 24.04 / 26.04 and RHEL 9 / 10 (RHEL requires the EPEL repository)
 - Add support for Puppet 9 (tested with OpenVox 9)
 - Add support for stdlib 10, which is required by Puppet 9
 
